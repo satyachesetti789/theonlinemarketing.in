@@ -1,0 +1,18 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node / temporary tooling
+node_modules/
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
