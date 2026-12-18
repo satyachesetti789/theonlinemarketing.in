@@ -36,6 +36,10 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 
+<!-- [TODO: add GA4 Measurement ID or Plausible domain]
+<script defer data-domain="theonlinemarketing.in" src="https://plausible.io/js/script.js"></script>
+-->
+
 <!-- Structured data: Article & Breadcrumb -->
 <script type="application/ld+json">
 {
@@ -77,15 +81,16 @@
       <span>THE ONLINE MARKETING<span class="thin">&nbsp;.IN</span></span>
     </a>
     <nav class="navlinks" id="navlinks" aria-label="Primary">
-      <a href="../index.html#capabilities">Capabilities</a>
-      <a href="../index.html#work">Selected work</a>
-      <a href="../index.html#about">About us</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#packages">Packages</a>
+      <a href="../index.html#about">About</a>
       <a class="active" aria-current="page" href="../index.html#articles">Articles</a>
       <a href="../index.html#approach">Approach</a>
-      <a class="btn panel-cta" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer">Let's talk <span class="arw" aria-hidden="true">↗</span></a>
+      <!-- Primary booking link is configured centrally in js/main.js. -->
+      <a class="btn panel-cta" href="../index.html#contact" data-booking-link data-track="book_call_click">Book a 30-min audit <span class="arw" aria-hidden="true">↗</span></a>
     </nav>
     <div class="nav-actions">
-      <a class="btn navcta" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer">Let's talk <span class="arw" aria-hidden="true">↗</span></a>
+      <a class="btn navcta" href="../index.html#contact" data-booking-link data-track="book_call_click">Book a 30-min audit <span class="arw" aria-hidden="true">↗</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navlinks">
         <span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
@@ -105,6 +110,7 @@
         <p class="deck reveal" style="--d:180ms">655,000 samples across Pedigree, Whiskas and Sheba. When we started treating sampling as a measured acquisition channel instead of a distribution exercise, the economics changed.</p>
         <div class="post-meta reveal" style="--d:240ms">
           <div class="who">
+            <!-- [TODO: confirm SS vs SC] -->
             <span class="mini mini--satya" aria-hidden="true"><img src="../assets/satya.jpg" alt="" width="400" height="400">SS</span>
             <div><b>Satya Chesetti</b><span>Integrated Media &amp; Strategy</span></div>
           </div>
@@ -147,7 +153,7 @@
         </ul>
         <p>The result: cost per sample down 40% while distribution scaled — because every stage of the funnel was owned, measured and optimised like a performance channel.</p>
 
-        <p class="post-note">Figures in this article are drawn from the author's prior professional experience at Mars Petcare and are presented as learnings, not as client results.</p>
+        <p class="post-note">Context: prior leadership role at Mars Petcare. <a class="link-blue" href="../work/mars-petcare-sampling.html">Read the companion case study →</a></p>
       </div>
 
       <div class="post-bio reveal">
@@ -163,13 +169,12 @@
         <div class="cta">
           <div class="kicker">Next step</div>
           <h2>Running a sampling or first-party programme?</h2>
-          <p>Book a 30-minute intro call and we'll pressure-test whether your sampling is a funnel — or a giveaway.</p>
+          <p>Book a 30-minute audit and we'll pressure-test whether your sampling is a funnel — or a giveaway.</p>
           <div class="cta-actions">
-            <a class="btn" href="https://calendly.com/satyachesetti789/30min" target="_blank" rel="noopener noreferrer">Book an intro call <span class="arw" aria-hidden="true">↗</span></a>
-            <a class="btn ghost" href="mailto:hello@theonlinemarketing.in?subject=Growth%20strategy%20conversation">Email us instead</a>
-            <a class="btn ghost" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arw" aria-hidden="true">↗</span></a>
+            <a class="btn" href="../index.html#contact" data-booking-link data-track="book_call_click">Book a 30-min audit <span class="arw" aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="mailto:hello@theonlinemarketing.in" data-track="email_click">Email us</a>
+            <a class="btn ghost" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp <span class="arw" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cta-email">Or email <a href="mailto:hello@theonlinemarketing.in">hello@theonlinemarketing.in</a> directly.</p>
         </div>
       </div>
     </div>
@@ -180,19 +185,21 @@
 <footer class="footer">
   <div class="wrap">
     <nav class="footer-nav" aria-label="Footer">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#packages">Packages</a>
       <a href="../index.html#capabilities">Capabilities</a>
-      <a href="../index.html#work">Selected work</a>
-      <a href="../index.html#about">About us</a>
+      <a href="../index.html#about">About</a>
       <a href="../index.html#articles">Articles</a>
       <a href="../index.html#approach">Approach</a>
       <a href="../index.html#faq">FAQ</a>
       <a href="../index.html#contact">Contact</a>
+      <a href="../privacy.html">Privacy</a>
     </nav>
-    <p class="footer-note">The Online Marketing (theonlinemarketing.in) is an independent growth &amp; media consultancy. Figures shown on this site reflect the founders' prior professional experience and are not presented as current client results.</p>
+    <p class="footer-note">The Online Marketing (theonlinemarketing.in) — independent growth &amp; media consultancy. Experience labels distinguish prior leadership roles from client advisory.</p>
     <div class="footer-bottom">
       <span>Copyright © <span id="year">2026</span> theonlinemarketing.in — The Online Marketing. All rights reserved.</span>
       <span class="footer-links">
-        <a href="mailto:hello@theonlinemarketing.in">hello@theonlinemarketing.in</a>
+        <a href="mailto:hello@theonlinemarketing.in" data-track="email_click">hello@theonlinemarketing.in</a>
         <span class="sep" aria-hidden="true">|</span>
         <a href="https://anveshseeli.com/" target="_blank" rel="noopener noreferrer">Anvesh Seeli ›</a>
         <span class="sep" aria-hidden="true">|</span>
