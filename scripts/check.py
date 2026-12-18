@@ -19,7 +19,6 @@ CONTENT_PAGES = [
     "work/dominos-india-incrementality.html",
     "work/mars-petcare-sampling.html",
     "work/lead-quality-pilot.html",
-    "work/sme-advisory-case.html",
     "articles/incrementality-at-scale.html",
     "articles/sampling-economics.html",
     "articles/redefining-lead-quality.html",
@@ -103,10 +102,10 @@ def check_html_pages() -> None:
             fail(f"{rel}: missing contact email hello@theonlinemarketing.in")
         if 'privacy.html' not in text:
             fail(f"{rel}: missing footer link to privacy.html")
-        if 'class="btn navcta"' in text and 'Book a 30-min audit <span class="arw"' not in text:
-            fail(f"{rel}: navcta button copy out of sync (expected 'Book a 30-min audit')")
+        if 'class="btn navcta"' in text and 'Book a 30-minute call <span class="arw"' not in text:
+            fail(f"{rel}: navcta button copy out of sync (expected 'Book a 30-minute call')")
         if 'aria-label="Primary"' in text:
-            for nav_label in (">Work</a>", ">Packages</a>", ">About</a>", ">Articles</a>", ">Approach</a>"):
+            for nav_label in (">Work</a>", ">Services</a>", ">About</a>", ">Guides</a>", ">How we work</a>"):
                 if nav_label not in text:
                     fail(f"{rel}: primary nav link out of sync (missing {nav_label})")
 
