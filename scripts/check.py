@@ -16,15 +16,21 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_PAGES = [
     "index.html",
+    "work/dominos-india-incrementality.html",
+    "work/mars-petcare-sampling.html",
+    "work/lead-quality-pilot.html",
+    "work/sme-advisory-case.html",
     "articles/incrementality-at-scale.html",
     "articles/sampling-economics.html",
     "articles/redefining-lead-quality.html",
+    "privacy.html",
 ]
 ALL_HTML = CONTENT_PAGES + ["404.html"]
 
 REQUIRED_FILES = [
     "CNAME",
     "404.html",
+    "privacy.html",
     "robots.txt",
     "sitemap.xml",
     "og-image.png",
@@ -83,6 +89,8 @@ def check_html_pages() -> None:
             fail(f"{rel}: contains deprecated email satyachesetti786@gmail.com")
         if "mail.google.com/mail/" in text:
             fail(f"{rel}: contains Gmail-only web compose link instead of mailto:")
+        if "calendly.com/satyachesetti789/30min" in text:
+            fail(f"{rel}: contains personal Calendly slug instead of centralized booking link")
         if re.search(r"\bon(?:error|click|load|mouseover)\s*=", text, re.I):
             fail(f"{rel}: contains inline event handler (blocks strict CSP)")
 
@@ -93,8 +101,14 @@ def check_html_pages() -> None:
             fail(f"{rel}: theme-color meta tag does not match #ffffff")
         if "hello@theonlinemarketing.in" not in text:
             fail(f"{rel}: missing contact email hello@theonlinemarketing.in")
-        if 'class="btn navcta"' in text and 'Let\'s talk <span class="arw"' not in text:
-            fail(f"{rel}: navcta button copy out of sync (missing arrow)")
+        if 'privacy.html' not in text:
+            fail(f"{rel}: missing footer link to privacy.html")
+        if 'class="btn navcta"' in text and 'Book a 30-min audit <span class="arw"' not in text:
+            fail(f"{rel}: navcta button copy out of sync (expected 'Book a 30-min audit')")
+        if 'aria-label="Primary"' in text:
+            for nav_label in (">Work</a>", ">Packages</a>", ">About</a>", ">Articles</a>", ">Approach</a>"):
+                if nav_label not in text:
+                    fail(f"{rel}: primary nav link out of sync (missing {nav_label})")
 
         # Duplicate IDs
         ids = re.findall(r'\bid="([^"]+)"', text)
@@ -140,8 +154,10 @@ def check_html_pages() -> None:
                 'property="og:image"',
                 'property="og:image:width"',
                 'property="og:image:height"',
+                'property="og:image:alt"',
                 'name="twitter:card"',
                 'name="twitter:image"',
+                'name="twitter:image:alt"',
                 'name="author"',
                 'rel="apple-touch-icon"',
             ]:
@@ -244,6 +260,10 @@ def check_js() -> None:
     js = js_path.read_text(encoding="utf-8")
     if "window.open(" in js:
         fail("js/main.js: must not intercept external links with window.open()")
+    if "countIO" in js or "formatVal" in js:
+        fail("js/main.js: must not mutate metric text with count-up animation (causes +0%/0K flash)")
+    if "calendly.com/satyachesetti789/30min" in js:
+        fail("js/main.js: contains personal Calendly slug")
 
 
 def check_sitemap() -> None:

@@ -1,11 +1,43 @@
-/* The Online Marketing — shared site behaviour (home, article, and 404 pages) */
+/* The Online Marketing — shared site behaviour (home, work, article, legal, and 404 pages) */
 (function () {
   "use strict";
+
+  /* Centralized Calendly booking destination for every primary CTA. */
+  var BOOKING_URL = "https://calendly.com/hello-theonlinemarketing/new-meeting";
 
   var root = document.documentElement;
   root.classList.add("js");
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Safe analytics helper (no-op unless GA4 gtag or Plausible is configured) */
+  var trackEvent = function (name, props) {
+    if (!name) return;
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, props || {});
+    }
+    if (typeof window.plausible === "function") {
+      window.plausible(name, props ? { props: props } : undefined);
+    }
+  };
+
+  /* Hydrate centralized booking URL onto all primary booking CTAs once configured */
+  if (BOOKING_URL) {
+    document.querySelectorAll("[data-booking-link]").forEach(function (a) {
+      a.setAttribute("href", BOOKING_URL);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+
+  /* Lightweight event tracking for [data-track] elements */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-track]");
+    if (!el) return;
+    var eventName = el.getAttribute("data-track");
+    var label = el.getAttribute("data-track-label") || el.getAttribute("href") || "";
+    trackEvent(eventName, label ? { label: label } : undefined);
+  });
 
   /* Auto year in footer */
   var year = document.getElementById("year");
@@ -57,7 +89,7 @@
     }
   });
 
-  /* Scroll-reveal, chart bars, growth engine, and nav scroll-spy */
+  /* Scroll-reveal, chart bars, and growth engine (never mutates metric text) */
   var revealAll = function () {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
     var chart = document.querySelector(".chart");
@@ -111,46 +143,6 @@
       }, { threshold: 0.2 });
       eio.observe(eng);
     }
-
-    /* Count-up animation: preserves decimals, skips <= 1, uses early threshold */
-    var countIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countIO.unobserve(entry.target);
-        var el = entry.target;
-        var finalText = el.textContent.trim();
-        var match = finalText.match(/^([^\d]*?)([\d,]+(?:\.(\d+))?)([^\d]*)$/);
-        if (!match) return;
-        var pre = match[1];
-        var numStr = match[2];
-        var decimals = match[3] ? match[3].length : 0;
-        var post = match[4];
-        var target = parseFloat(numStr.replace(/,/g, ""));
-        if (!isFinite(target) || target <= 1) return;
-
-        var useComma = numStr.indexOf(",") > -1;
-        var dur = 1200;
-        var t0 = null;
-        var formatVal = function (val) {
-          if (decimals > 0) {
-            return val.toFixed(decimals);
-          }
-          var rounded = Math.round(val);
-          return useComma ? rounded.toLocaleString("en-IN") : String(rounded);
-        };
-        var frame = function (t) {
-          if (t0 === null) t0 = t;
-          var p = Math.min((t - t0) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = p < 1 ? (pre + formatVal(target * eased) + post) : finalText;
-          if (p < 1) requestAnimationFrame(frame);
-        };
-        requestAnimationFrame(frame);
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll(".metric strong, .stat strong, .engine-stat strong").forEach(function (el) {
-      countIO.observe(el);
-    });
   } else {
     revealAll();
   }
@@ -209,7 +201,7 @@
   updateOnScroll();
 
   /* Cursor spotlight on dark tiles */
-  document.querySelectorAll(".visual, .cta").forEach(function (el) {
+  document.querySelectorAll(".visual, .scorecard, .cta").forEach(function (el) {
     el.addEventListener("mousemove", function (e) {
       var r = el.getBoundingClientRect();
       el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
@@ -217,7 +209,7 @@
     });
   });
 
-  /* Magnetic buttons (pointer devices only, respecting reduced motion) */
+  /* Magnetic buttons (respecting reduced motion) */
   if (!reduced) {
     document.querySelectorAll(".btn").forEach(function (b) {
       b.addEventListener("mousemove", function (e) {
@@ -227,6 +219,91 @@
         b.style.transform = "translate(" + (dx * 6) + "px," + (dy * 4 - 1) + "px)";
       });
       b.addEventListener("mouseleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* Accessible sample-deliverable modal preview */
+  var lastModalTrigger = null;
+  var closeOpenModals = function () {
+    document.querySelectorAll(".modal.open").forEach(function (m) {
+      m.classList.remove("open");
+      m.setAttribute("aria-hidden", "true");
+    });
+    document.body.style.overflow = "";
+    if (lastModalTrigger) {
+      lastModalTrigger.focus();
+      lastModalTrigger = null;
+    }
+  };
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-modal-open]");
+    if (opener) {
+      var id = opener.getAttribute("data-modal-open");
+      var modal = id ? document.getElementById(id) : null;
+      if (modal) {
+        lastModalTrigger = opener;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        var closeBtn = modal.querySelector("[data-modal-close]");
+        if (closeBtn) closeBtn.focus();
+      }
+      return;
+    }
+    if (e.target.closest("[data-modal-close]")) {
+      closeOpenModals();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.querySelector(".modal.open")) {
+      closeOpenModals();
+    }
+  });
+
+  /* Pre-qualification inquiry form (falls back cleanly to prefilled mailto: until endpoint is wired) */
+  var form = document.querySelector("[data-inquiry-form]");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var status = form.querySelector(".inquiry-status");
+      var website = (form.elements.website ? form.elements.website.value : "").trim();
+      var spend = form.elements.spend ? form.elements.spend.value : "";
+      var bottleneck = form.elements.bottleneck ? form.elements.bottleneck.value : "";
+      var contact = (form.elements.contact ? form.elements.contact.value : "").trim();
+
+      trackEvent("form_submit", { spend: spend, bottleneck: bottleneck });
+
+      var endpoint = form.getAttribute("data-endpoint") || "";
+      if (endpoint) {
+        if (status) status.textContent = "Sending your details...";
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ website: website, spend: spend, bottleneck: bottleneck, contact: contact })
+        }).then(function (res) {
+          if (!res.ok) throw new Error("Request failed");
+          form.reset();
+          if (status) status.textContent = "Thanks — received. We will reply within one business day.";
+        }).catch(function () {
+          if (status) status.textContent = "Could not submit automatically. Please email hello@theonlinemarketing.in directly.";
+        });
+        return;
+      }
+
+      var body = [
+        "Website: " + website,
+        "Monthly media spend: " + spend,
+        "Primary bottleneck: " + bottleneck,
+        "Contact: " + contact
+      ].join("\n");
+      var mailto = "mailto:hello@theonlinemarketing.in?subject=" +
+        encodeURIComponent("Growth audit inquiry — " + (website || "theonlinemarketing.in")) +
+        "&body=" + encodeURIComponent(body);
+      if (status) {
+        status.textContent = "Opening your email client with your details prefilled (or message us on WhatsApp below).";
+      }
+      window.location.href = mailto;
     });
   }
 })();
