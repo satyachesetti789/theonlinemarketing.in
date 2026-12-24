@@ -489,12 +489,13 @@
 
         if (track.getAttribute("data-scroll-scene") === "assembly") {
           var split = easeInOut((progress - .16) / .27) * (1 - easeInOut((progress - .73) / .25));
+          var splitScale = window.innerWidth <= 640 ? .48 : (window.innerWidth <= 900 ? .72 : 1);
           track.querySelectorAll("[data-receipt-piece]").forEach(function (piece) {
             var dx = parseFloat(piece.getAttribute("data-split-x")) || 0;
             var dy = parseFloat(piece.getAttribute("data-split-y")) || 0;
             var rotation = parseFloat(piece.getAttribute("data-split-rotate")) || 0;
-            piece.style.setProperty("--piece-x", (dx * split).toFixed(1) + "px");
-            piece.style.setProperty("--piece-y", (dy * split).toFixed(1) + "px");
+            piece.style.setProperty("--piece-x", (dx * split * splitScale).toFixed(1) + "px");
+            piece.style.setProperty("--piece-y", (dy * split * splitScale).toFixed(1) + "px");
             piece.style.setProperty("--piece-z", (42 * split).toFixed(1) + "px");
             piece.style.setProperty("--piece-turn", (rotation * split).toFixed(2) + "deg");
           });
