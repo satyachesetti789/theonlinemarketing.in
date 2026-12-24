@@ -31,6 +31,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/experience.css">
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -88,7 +89,19 @@ OR:
 </head>
 
 <body id="top">
+<div class="ambient-light" aria-hidden="true"></div>
+<div class="weighted-pointer" aria-hidden="true"><span></span></div>
 <div class="progress" aria-hidden="true"></div>
+<svg class="visual-filters" aria-hidden="true" focusable="false">
+  <filter id="portraitRippleAnvesh" x="-18%" y="-18%" width="136%" height="136%">
+    <feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="1" seed="4" result="ripple" />
+    <feDisplacementMap in="SourceGraphic" in2="ripple" scale="0" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <filter id="portraitRippleSatya" x="-18%" y="-18%" width="136%" height="136%">
+    <feTurbulence type="fractalNoise" baseFrequency=".016 .027" numOctaves="1" seed="9" result="ripple" />
+    <feDisplacementMap in="SourceGraphic" in2="ripple" scale="0" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- Nav -->
@@ -125,10 +138,21 @@ OR:
 
   <!-- 1. Hero + Weekly Executive Scorecard artifact -->
   <section class="hero band-white">
+    <canvas class="campaign-particles" id="campaignParticles" aria-hidden="true"></canvas>
     <div class="wrap hero-center reveal">
       <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Practical marketing support for every business</div>
       <h1><span class="lm"><span>Make every marketing rupee work <em>harder.</em></span></span></h1>
       <p class="lead">We help you get more from your marketing—by improving your ads, website and customer follow-up, then showing what brings real enquiries and sales.</p>
+      <div class="founder-photos" aria-label="Drag the founders' portraits">
+        <button class="drag-photo drag-photo--anvesh" type="button" data-drag-photo="anvesh" aria-label="Move Anvesh Seeli's portrait with drag or arrow keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+          <img src="assets/anvesh.jpg" width="400" height="400" alt="" draggable="false">
+          <span class="drag-photo__glint" aria-hidden="true"></span>
+        </button>
+        <button class="drag-photo drag-photo--satya" type="button" data-drag-photo="satya" aria-label="Move Satya Chesetti's portrait with drag or arrow keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+          <img src="assets/satya.jpg" width="400" height="400" alt="" draggable="false">
+          <span class="drag-photo__glint" aria-hidden="true"></span>
+        </button>
+      </div>
       <div class="hero-actions">
         <a class="btn" href="#contact" data-booking-link data-track="book_call_click">Book a 30-minute call <span class="arw" aria-hidden="true">↗</span></a>
         <a class="link-blue" href="#work">Explore case studies <span aria-hidden="true">›</span></a>
@@ -261,6 +285,35 @@ OR:
 
 
       <p class="footnote reveal">*These results come from previous roles and projects, not work completed by this consultancy.</p>
+    </div>
+  </section>
+
+
+  <section class="journey-scene journey-scene--assembly" aria-labelledby="assembly-title">
+    <div class="journey-track" data-scroll-scene="assembly">
+      <div class="journey-pin">
+        <div class="journey-copy">
+          <div class="kicker">From campaign to customer</div>
+          <h2 id="assembly-title">See what turns an ad into a sale.</h2>
+          <p>Scroll to separate the parts of a campaign, then bring them back together around the result.</p>
+          <div class="journey-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="assembly-stage">
+          <div class="assembly-glow" aria-hidden="true"></div>
+          <div class="campaign-receipt" role="img" aria-label="An illustrated marketing campaign receipt made of five labeled pieces: message, people, channel, offer, and sales result.">
+            <div class="receipt-cap"><span>CAMPAIGN PLAN</span><span class="receipt-mark">01</span></div>
+            <div class="receipt-piece" data-receipt-piece="message" data-split-x="-164" data-split-y="-106" data-split-rotate="-10"><span class="piece-index">01</span><span class="piece-copy"><b>Message</b><small>What customers see</small></span><span class="piece-icon" aria-hidden="true">✳</span></div>
+            <div class="receipt-piece" data-receipt-piece="people" data-split-x="160" data-split-y="-74" data-split-rotate="8"><span class="piece-index">02</span><span class="piece-copy"><b>People</b><small>Who it is for</small></span><span class="piece-icon" aria-hidden="true">◎</span></div>
+            <div class="receipt-piece" data-receipt-piece="channel" data-split-x="-178" data-split-y="64" data-split-rotate="7"><span class="piece-index">03</span><span class="piece-copy"><b>Channel</b><small>Where it appears</small></span><span class="piece-icon" aria-hidden="true">↗</span></div>
+            <div class="receipt-piece" data-receipt-piece="offer" data-split-x="168" data-split-y="94" data-split-rotate="-8"><span class="piece-index">04</span><span class="piece-copy"><b>Offer</b><small>Why they act</small></span><span class="piece-icon" aria-hidden="true">◇</span></div>
+            <div class="receipt-piece receipt-piece--result" data-receipt-piece="result" data-split-x="0" data-split-y="172" data-split-rotate="3"><span class="piece-index">05</span><span class="piece-copy"><b>Sales result</b><small>What changed</small></span><span class="piece-icon" aria-hidden="true">✓</span></div>
+            <div class="receipt-tear" aria-hidden="true"></div>
+            <div class="receipt-foot"><span>Plan → run → learn</span><span class="receipt-total">RESULTS</span></div>
+          </div>
+          <div class="assembly-orbit assembly-orbit--one" aria-hidden="true"></div>
+          <div class="assembly-orbit assembly-orbit--two" aria-hidden="true"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -599,6 +652,33 @@ OR:
     </div>
   </section>
 
+
+  <section class="journey-scene journey-scene--allocation" aria-labelledby="allocation-title">
+    <div class="journey-track" data-scroll-scene="allocation">
+      <div class="journey-pin allocation-pin">
+        <div class="journey-copy">
+          <div class="kicker">A small planning game</div>
+          <h2 id="allocation-title">Try a simple ad budget split.</h2>
+          <p>Move the slider to see how a sample ₹100 budget could be shared between Search and Social.</p>
+          <label class="mix-label" for="budgetMix">Share for Search ads</label>
+          <input id="budgetMix" class="budget-mix" type="range" min="0" max="100" step="5" value="55" aria-describedby="mixResult">
+          <div class="mix-result" id="mixResult" aria-live="polite">55% Search · 45% Social</div>
+        </div>
+        <div class="allocation-stage">
+          <div class="allocation-ticket" aria-label="Illustrative budget split">
+            <div class="allocation-ticket__head"><span>YOUR SAMPLE PLAN</span><span class="ticket-dot" aria-hidden="true"></span></div>
+            <div class="allocation-row"><div class="allocation-row__title"><b>Search</b><output id="searchShare" for="budgetMix">55%</output></div><div class="allocation-bar"><span id="searchBar"></span></div></div>
+            <div class="allocation-row"><div class="allocation-row__title"><b>Social</b><output id="socialShare" for="budgetMix">45%</output></div><div class="allocation-bar allocation-bar--social"><span id="socialBar"></span></div></div>
+            <div class="allocation-ticket__total"><span>Sample budget</span><strong>₹100</strong></div>
+            <div class="allocation-ticket__note">A starting point—not a recommendation.</div>
+          </div>
+          <div class="allocation-ring allocation-ring--one" aria-hidden="true"></div>
+          <div class="allocation-ring allocation-ring--two" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 11. Expanded FAQ (mirrored verbatim in FAQPage JSON-LD) -->
   <section class="band band-gray" id="faq">
     <div class="wrap">
@@ -648,9 +728,14 @@ OR:
         <p>Share a little about your business. We will reply within one business day.</p>
         <div class="cta-actions">
           <!-- Primary booking link is configured centrally in js/main.js. -->
-          <a class="btn" href="mailto:hello@theonlinemarketing.in" data-booking-link data-track="book_call_click">Book a 30-minute call <span class="arw" aria-hidden="true">↗</span></a>
-          <a class="btn ghost" href="mailto:hello@theonlinemarketing.in" data-track="email_click">Email us</a>
-          <a class="btn ghost" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp <span class="arw" aria-hidden="true">↗</span></a>
+          <a class="btn" href="mailto:hello@theonlinemarketing.in" data-booking-link data-track="book_call_click" data-journey-choice="Book a call">Book a 30-minute call <span class="arw" aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="mailto:hello@theonlinemarketing.in" data-track="email_click" data-journey-choice="Email">Email us</a>
+          <a class="btn ghost" href="https://wa.me/918143130661?text=Hi%20The%20Online%20Marketing%2C%20I%27d%20like%20to%20talk%20about%20my%20growth%20goals" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-journey-choice="WhatsApp">WhatsApp <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="choice-receipt" id="choiceReceipt" hidden aria-live="polite">
+          <span class="choice-receipt__label">YOUR NEXT STEP</span>
+          <strong data-choice-result></strong>
+          <span class="choice-receipt__check" aria-hidden="true">✓</span>
         </div>
       </div>
     </div>
@@ -690,5 +775,6 @@ OR:
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/experience.js" defer></script>
 </body>
 </html>
